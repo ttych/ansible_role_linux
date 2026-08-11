@@ -167,15 +167,17 @@ sys_journald_settings:
 
 sys_fstabs: []
 
+sys_sshd_packages:
+  - openssh-server
 sys_sshd_service: sshd
-sys_sshd_conf_file: /etc/ssh/sshd_config
-sys_sshd_conf_entries_base:
-  - { regexp: '^PermitRootLogin ', line: 'PermitRootLogin no' }
-  - { regexp: '^PermitEmptyPasswords ', line: 'PermitEmptyPasswords no' }
-sys_sshd_conf_entries_secure:
-  - { regexp: '^ChallengeResponseAuthentication ', line: 'ChallengeResponseAuthentication no'}
-  - { regexp: '^PasswordAuthentication ', line: 'PasswordAuthentication no' }
-  # - { regexp: '^UsePAM ', line: 'UsePAM no' }
+# sys_sshd_conf_file: /etc/ssh/sshd_config
+# sys_sshd_conf_entries_base:
+#   - { regexp: '^PermitRootLogin ', line: 'PermitRootLogin no' }
+#   - { regexp: '^PermitEmptyPasswords ', line: 'PermitEmptyPasswords no' }
+# sys_sshd_conf_entries_secure:
+#   - { regexp: '^ChallengeResponseAuthentication ', line: 'ChallengeResponseAuthentication no'}
+#   - { regexp: '^PasswordAuthentication ', line: 'PasswordAuthentication no' }
+#   # - { regexp: '^UsePAM ', line: 'UsePAM no' }
 
 sys_ntpd_packages:
   - chrony
