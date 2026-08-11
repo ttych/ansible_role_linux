@@ -96,24 +96,19 @@
     - key is not none
     - key != ""
 
-
-- name: deploy shell environments
-  template:
+- name: Deploy shell environments
+  ansible.builtin.template:
     src: "dotfiles/{{ item }}"
     dest: "{{ _user.home }}/{{ item }}"
     owner: "{{ _user.name }}"
     group: "{{ _user.group }}"
     mode: "0600"
-  ignore_errors: yes
   when:
-    - _user.home is defined
-    - _user.home is not none
-    - _user.home != ""
+    - _user.home | default("") != ""
+    - (role_path ~ "/templates/dotfiles/" ~ item) is file
   loop:
     - .profile
     - .bashrc
     - .bash_profile
     - .zprofile
     - .zshrc
-  loop_control:
-    label: "{{ item }}"
