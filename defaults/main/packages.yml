@@ -80,6 +80,7 @@ sys_packages:
       - aptitude
       - apt-file
       - fwupd
+      - ncat
       - snapd
       - software-properties-common
       - ubuntu-minimal
