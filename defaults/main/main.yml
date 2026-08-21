@@ -44,6 +44,7 @@ sys_groups_base:
   - { name: netdev, gid: 116 }
   - { name: admin, gid: 2001 }
   - { name: ops, gid: 2002 }
+  - { name: sshusers, gid: 2099 }
   - { name: service, gid: 2101 }
   - { name: logger, gid: 2102 }
   - { name: share, gid: 2103 }
@@ -66,7 +67,7 @@ sys_users_base:
   - name: admin
     comment: admin
     group: admin
-    groups: "{{ root_group }},service"
+    groups: "ops,sshusers,service"
     shell: /bin/sh
     uid: 2001
     home_mode: '0700'
