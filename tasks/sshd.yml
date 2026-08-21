@@ -38,10 +38,10 @@
     state: started
   register: t_sys_sshd_service
 
-- name: restart ssh service if updated
-  ansible.builtin.service:
-    name: "{{ sys_sshd_service }}"
-    state: restarted
-  when:
-    # - (t_sys_sshd_conf_base.changed or t_sys_sshd_conf_secure.changed)
-    - not t_sys_sshd_service.changed
+# - name: restart ssh service if updated
+#   ansible.builtin.service:
+#     name: "{{ sys_sshd_service }}"
+#     state: restarted
+#   when:
+#     - (t_sys_sshd_conf_base.changed or t_sys_sshd_conf_secure.changed)
+#     - not t_sys_sshd_service.changed
