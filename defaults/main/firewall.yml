@@ -26,6 +26,12 @@ sys_firewall_lan_services_base:
   - protocol: udp
     port: 69
     service: tftp
+  - protocol: tcp
+    port: 80
+    service: http
+  - protocol: tcp
+    port: 443
+    service: https
 sys_firewall_lan_services: []
 
 sys_iptables_service: iptables
