@@ -20,9 +20,9 @@ sys_firewall_lan_services_base:
   - protocol: udp
     port: 67
     service: bootps
-  - protocol: udp
-    port: 68
-    service: bootpc
+  # - protocol: udp
+  #   port: 68
+  #   service: bootpc
   - protocol: udp
     port: 69
     service: tftp
@@ -33,6 +33,23 @@ sys_firewall_lan_services_base:
     port: 443
     service: https
 sys_firewall_lan_services: []
+sys_firewall_vpn_services_base:
+  - protocol: tcp
+    port: 22
+    service: ssh
+  - protocol: tcp
+    port: 53
+    service: domain
+  - protocol: udp
+    port: 53
+    service: domain
+  - protocol: tcp
+    port: 80
+    service: http
+  - protocol: tcp
+    port: 443
+    service: https
+sys_firewall_vpn_services: []
 
 sys_iptables_service: iptables
 sys_iptables_persistent_service: netfilter-persistent
