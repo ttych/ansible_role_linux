@@ -67,7 +67,7 @@ sys_users_base:
   - name: admin
     comment: admin
     group: admin
-    groups: "ops,sshusers,service"
+    groups:
     shell: /bin/sh
     uid: 2001
     home_mode: '0700'
