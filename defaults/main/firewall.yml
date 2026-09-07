@@ -51,6 +51,7 @@ sys_firewall_vpn_services_base:
     service: https
 sys_firewall_vpn_services: []
 
+
 sys_iptables_service: iptables
 sys_iptables_persistent_service: netfilter-persistent
 sys_iptables_packages:
@@ -72,6 +73,25 @@ sys_iptables_rules_nating:
     action: append
     jump: MASQUERADE
 
+
+sys_nftables_service: nftables
+sys_nftables_conf: /etc/nftables.conf
+sys_nftables_conf_mode: '0750'
+sys_nftables_d: /etc/nftables.d
+sys_nftables_blacklist_static_base_set_name: "blacklist_static"
+sys_nftables_blacklist_static_v4_set_name: "{{ sys_nftables_blacklist_static_base_set_name }}_v4"
+sys_nftables_blacklist_static_v6_set_name: "{{ sys_nftables_blacklist_static_base_set_name }}_v6"
+sys_nftables_blacklist_dynamic_base_set_name: "blacklist_dynamic"
+sys_nftables_blacklist_static_elements_v4_conf: "{{ sys_nftables_d }}/10-{{ sys_nftables_blacklist_static_v4_set_name }}_elements.nft"
+sys_nftables_blacklist_static_elements_v6_conf: "{{ sys_nftables_d }}/10-{{ sys_nftables_blacklist_static_v6_set_name }}_elements.nft"
+sys_nftables_blacklist_dynamic_v4_set_name: "{{ sys_nftables_blacklist_dynamic_base_set_name }}_v4"
+sys_nftables_blacklist_dynamic_v6_set_name: "{{ sys_nftables_blacklist_dynamic_base_set_name }}_v6"
+sys_nftables_blacklist_dynamic_timeout: "1h"
+sys_nftables_blacklist_dynamic_size: "65536"
+sys_nftables_blacklist_dynamic_command: "{{ sys_nftables_d }}/nft_{{ sys_nftables_blacklist_dynamic_base_set_name }}.sh"
+
+
 sys_firewalld_service: firewalld
+
 
 sys_ufw_service: ufw
