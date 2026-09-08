@@ -20,36 +20,58 @@
       register: t_sys_nftables_conf
 
 
-    - name: stat additional blacklist-static-elements nft confs
+    - name: stat additional set static elements nft confs
       ansible.builtin.stat:
         path: "{{ item.path }}"
       loop:
         - path: "{{ sys_nftables_blacklist_static_elements_v4_conf }}"
+          name: "{{ sys_nftables_blacklist_static_v4_set_name }}"
           ip_type: "v4"
         - path: "{{ sys_nftables_blacklist_static_elements_v6_conf }}"
+          name: "{{ sys_nftables_blacklist_static_v6_set_name }}"
           ip_type: "v6"
-      register: t_sys_nftables_blacklist_static_elements_confs
+        - path: "{{ sys_nftables_blacklist_protected_static_elements_v4_conf }}"
+          name: "{{ sys_nftables_blacklist_protected_static_v4_set_name }}"
+          ip_type: "v4"
+        - path: "{{ sys_nftables_blacklist_protected_static_elements_v6_conf }}"
+          name: "{{ sys_nftables_blacklist_protected_static_v6_set_name }}"
+          ip_type: "v6"
+      register: t_sys_nftables_set_static_elements_confs
 
     - name: deploy additional blacklist-static-elements nft confs
       ansible.builtin.template:
-        src: nftables/blacklist-static-elements.nft
+        src: nftables/set-static-elements.nft
         dest: "{{ item.item.path }}"
         owner: root
         group: root
         mode: "0644"
-      loop: "{{ t_sys_nftables_blacklist_static_elements_confs.results }}"
+      loop: "{{ t_sys_nftables_set_static_elements_confs.results }}"
       when: not item.stat.exists
       vars:
-        blacklist_static_elements_ip_type: "{{ item.item.ip_type }}"
-
+        set_static_elements_name: "{{ item.item.name }}"
+        set_static_elements_ip_type: "{{ item.item.ip_type }}"
 
     - name: deploy blacklist-dynamic.sh
       ansible.builtin.template:
-        src: nftables/nft-blacklist-dynamic.sh
-        dest: "{{ sys_nftables_blacklist_dynamic_command }}"
+        src: nftables/nft-set-dynamic.sh
+        dest: "{{ item.set_command_path }}"
         owner: root
         group: "{{ root_group }}"
         mode: "0750"
+      loop:
+        - set_v4_name: "{{ sys_nftables_blacklist_dynamic_v4_set_name }}"
+          set_v6_name: "{{ sys_nftables_blacklist_dynamic_v6_set_name }}"
+          set_command_name: "{{ sys_nftables_blacklist_dynamic_command_name }}"
+          set_command_path: "{{ sys_nftables_blacklist_dynamic_command }}"
+        - set_v4_name: "{{ sys_nftables_blacklist_protected_dynamic_v4_set_name }}"
+          set_v6_name: "{{ sys_nftables_blacklist_protected_dynamic_v6_set_name }}"
+          set_command_name: "{{ sys_nftables_blacklist_protected_dynamic_command_name }}"
+          set_command_path: "{{ sys_nftables_blacklist_protected_dynamic_command }}"
+      vars:
+        set_v4_name: "{{ item.set_v4_name }}"
+        set_v6_name: "{{ item.set_v6_name }}"
+        set_command_name: "{{ item.set_command_name }}"
+        set_command_path: "{{ item.set_command_path }}"
 
   when: sys_firewall == "nftables"
 

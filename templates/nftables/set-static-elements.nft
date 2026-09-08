@@ -1,0 +1,10 @@
+#!/usr/sbin/nft -f
+
+flush set inet filter {{ set_static_elements_name }}
+
+{% if set_static_elements_ip_type == 'v4' %}
+# add element inet filter {{ set_static_elements_name }} { 192.168.1.100, 10.0.0.5, 172.16.0.0/24 }
+{% endif %}
+{% if set_static_elements_ip_type == 'v6' %}
+# add element inet filter {{ set_static_elements_name }} { 2001:db8::/32, 2001:db8:1234::/48, 2001:db8:5678::/48 }
+{% endif %}

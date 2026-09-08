@@ -88,7 +88,20 @@ sys_nftables_blacklist_dynamic_v4_set_name: "{{ sys_nftables_blacklist_dynamic_b
 sys_nftables_blacklist_dynamic_v6_set_name: "{{ sys_nftables_blacklist_dynamic_base_set_name }}_v6"
 sys_nftables_blacklist_dynamic_timeout: "1h"
 sys_nftables_blacklist_dynamic_size: "65536"
-sys_nftables_blacklist_dynamic_command: "{{ sys_nftables_d }}/nft_{{ sys_nftables_blacklist_dynamic_base_set_name }}.sh"
+sys_nftables_blacklist_dynamic_command_name: "nft_{{ sys_nftables_blacklist_dynamic_base_set_name }}.sh"
+sys_nftables_blacklist_dynamic_command: "{{ sys_nftables_d }}/{{ sys_nftables_blacklist_dynamic_command_name }}"
+sys_nftables_blacklist_protected_static_base_set_name: "blacklist_protected_static"
+sys_nftables_blacklist_protected_static_v4_set_name: "{{ sys_nftables_blacklist_protected_static_base_set_name }}_v4"
+sys_nftables_blacklist_protected_static_v6_set_name: "{{ sys_nftables_blacklist_protected_static_base_set_name }}_v6"
+sys_nftables_blacklist_protected_dynamic_base_set_name: "blacklist_protected_dynamic"
+sys_nftables_blacklist_protected_static_elements_v4_conf: "{{ sys_nftables_d }}/10-{{ sys_nftables_blacklist_protected_static_v4_set_name }}_elements.nft"
+sys_nftables_blacklist_protected_static_elements_v6_conf: "{{ sys_nftables_d }}/10-{{ sys_nftables_blacklist_protected_static_v6_set_name }}_elements.nft"
+sys_nftables_blacklist_protected_dynamic_v4_set_name: "{{ sys_nftables_blacklist_protected_dynamic_base_set_name }}_v4"
+sys_nftables_blacklist_protected_dynamic_v6_set_name: "{{ sys_nftables_blacklist_protected_dynamic_base_set_name }}_v6"
+sys_nftables_blacklist_protected_dynamic_timeout: "1h"
+sys_nftables_blacklist_protected_dynamic_size: "65536"
+sys_nftables_blacklist_protected_dynamic_command_name: "nft_{{ sys_nftables_blacklist_protected_dynamic_base_set_name }}.sh"
+sys_nftables_blacklist_protected_dynamic_command: "{{ sys_nftables_d }}/{{ sys_nftables_blacklist_protected_dynamic_command_name }}"
 
 
 sys_firewalld_service: firewalld
