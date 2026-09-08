@@ -74,7 +74,7 @@ nft_set_dynamic_delete()
       _nft_set_dynamic_delete "$NFT_SET_DYNAMIC_V6" "$@"
       ;;
     *.*.*.*)
-      _nft_set_dynamic_delete "$NFT_SET_DYNAMIC_V6" "$@"
+      _nft_set_dynamic_delete "$NFT_SET_DYNAMIC_V4" "$@"
       ;;
     *) echo2 "unknow ip \"$1\" format"
        return 1
@@ -120,7 +120,7 @@ nft_set_dynamic()
       shift
       nft_set_dynamic_add "$@"
       ;;
-    delete)
+    delete|remove)
       shift
       nft_set_dynamic_delete "$@"
       ;;
