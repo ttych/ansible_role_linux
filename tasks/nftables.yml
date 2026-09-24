@@ -44,7 +44,7 @@
         dest: "{{ item.item.path }}"
         owner: root
         group: root
-        mode: "0644"
+        mode: "0750"
       loop: "{{ t_sys_nftables_set_static_elements_confs.results }}"
       when: not item.stat.exists
       vars:
