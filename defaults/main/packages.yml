@@ -66,6 +66,7 @@ sys_packages:
       - unrar
       - unzip
       - vim
+      - wakeonlan
       - wget
       - whois
       - wtmpdb
