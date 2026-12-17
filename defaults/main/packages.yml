@@ -13,6 +13,7 @@ sys_packages:
       - aspell-fr
       - autofs
       - bash
+      - brightnessctl
       - btop
       - curl
       - daemontools
@@ -45,9 +46,11 @@ sys_packages:
       - nfs-common
       - nfs-kernel-server
       - nmap
+      - nvme-cli
       - ondir
       - openssh-server
       - p7zip
+      - podman
       - powertop
       - python3
       - rake
@@ -119,7 +122,6 @@ sys_packages:
       # - ubuntu-server
   workstation:
     base:
-      - brightnessctl
       - chromium-browser
       - chromium-browser-l10n
       - emacs
