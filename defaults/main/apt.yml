@@ -2,3 +2,25 @@
 
 system_apt_prereqs:
   - gpg
+  - python3-debian
+
+
+########### Ubuntu
+system_apt_ubuntu_architecture_map:
+  arm64: arm64
+  aarch64: arm64
+  amd64: amd64
+  x86_64: amd64
+system_apt_ubuntu_architecture: "{{ system_apt_ubuntu_architecture_map[ansible_facts.architecture] }}"
+
+system_apt_ubuntu_mirrors_map:
+  amd64:
+    - http://archive.ubuntu.com/ubuntu
+    - http://security.ubuntu.com/ubuntu
+  arm64:
+    - http://ports.ubuntu.com/ubuntu-ports
+system_apt_ubuntu_mirrors: "{{ system_apt_ubuntu_mirrors_map[system_apt_ubuntu_architecture] }}"
+
+system_apt_ubuntu_archive_keyring: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+
+system_apt_ubuntu_legacy_source_list: /etc/apt/sources.list.d/ubuntu.list
