@@ -44,6 +44,8 @@ sys_groups_base:
   - { name: netdev, gid: 116 }
   - { name: admin, gid: 2001 }
   - { name: ops, gid: 2002 }
+  - { name: operators, gid: 2004 }
+  - { name: sshapps, gid: 2098 }
   - { name: sshusers, gid: 2099 }
   - { name: service, gid: 2101 }
   - { name: logger, gid: 2102 }
