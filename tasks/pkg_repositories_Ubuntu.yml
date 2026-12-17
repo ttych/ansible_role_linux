@@ -26,6 +26,7 @@
               ansible.builtin.apt:
                 cache_valid_time: 0
                 update_cache: yes
+              changed_when: no
 
 
     - name: install apt prereqs
@@ -60,5 +61,6 @@
 
     - name: Rafraîchir le cache apt après ajout des dépôts
       ansible.builtin.apt:
-        update_cache: yes
         cache_valid_time: 0
+        update_cache: yes
+      changed_when: no
